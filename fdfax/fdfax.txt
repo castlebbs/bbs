@@ -1,0 +1,65 @@
+FDFAX V1.0b (C)1995 David Robert. 2:324/109
+===========================================
+
+Pour FD 2.02NC => FD 2.12SW
+
+        Ce petit programme est Freeware, vous pouvez donc le distribuer, a 
+la seule condition de ne pas modifier son contenu.
+        Toutes remarques sont les bienvenues:
+
+        Compuserve: 100350,2140
+        Fido: 2:324/109
+
+INTRO
+-=-=-
+
+        On peut avec un maileur (FrontDoor par exemple) recevoir des fax en 
+lancant un programme extérieur.
+        Seul truc, on ne sait pas si un fax est arrivé ou non :-( pourtant 
+dans frontdoor il y a une fenetre avec "From:" et "To:" ce qui permet
+de voir quelles ont été les dernières opérations du maileur.
+        On en arrive donc a l'utilité de ce programme FdFAX ! 
+Ce programme permet de signaler dans la fenetre "From" l'arrivée d'un fax et 
+son heure d'arrivée.
+
+UTILISATION
+-=-=-=-=-=-
+
+        Le fichier FDFAX.EXE devra se trouver dans le même répertoire que 
+tous les fichiers de FrontDoor.
+        FDFAX.EXE devra être lancé juste après la ligne de commande qui lance
+le logiciel de reception fax:
+
+Voici un extrait du fichier batch qui lance le maileur et gère les 
+errorlevels (on prend l'exmple de BGFAX comme decodeur fax):
+
+    
+:DEBUT
+   cd c:\fd
+   call FD
+      if ErrorLevel 248 goto BBS
+      if ErrorLevel 245 goto FAX
+   
+   goto DEBUT
+
+rem -------------------------------------------------------
+rem          RECEPTION D'UN FAX
+rem -------------------------------------------------------
+  
+:FAX
+    e: 
+    cd e:\bgfax
+    bgfax /fast e:\bgfax 2E8x5 Z   => Ligne de commande qui lance BGFAX.
+    c:
+    cd c:\fd
+    FDFAX.EXE                      => |Chargement de FdFAX donc on est au 
+    goto DEBUT                        |courant de l'arrivée d'un fax sur 
+                                      |l'écran de FrontDoor.
+[...]
+
+
+        Voila comment il faut s'en servir... Bonne continuation.
+
+David.
+Dernières versions: Castle BBS +033 61 73 46 52
+                    FREQ FDFAX

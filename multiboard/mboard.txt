@@ -1,0 +1,162 @@
+
+
+˜ÛÛš   šÛÛ˜        ˜ÛÛ    š    ÛÛ  ˜ÛÛ˜š                          ˜ÛÛ
+ Û˜ÛÛš˜ ÛÛ  ššš šš  ÛÛ   ÛÛ   ššš   ÛÛš˜   ššš   ššš   š ššš    šš ÛÛ
+ Û  ˜   ÛÛ   ÛÛ Û   ÛÛ  ˜ÛÛ˜   ÛÛ   ÛÛ Ûš ÛÛ ÛÛ ˜˜šÛÛ   ÛÛ ÛÛ šÛÛ ˜ÛÛ
+ Û      ÛÛ   ÛÛ Û   ÛÛ   ÛÛ    ÛÛ   ÛÛ ÛÛ ÛÛ ÛÛ šÛ ÛÛ   ÛÛ    ÛÛÝ  ÛÛ
+šÛš    šÛÛš  ˜Ûš˜š šÛÛš  ˜Ûš˜ šÛÛš šÛÛšÛ˜ ˜ÛšÛ˜ ˜Ûš˜˜š šÛÛ     ˜Ûš˜ÛÛš V1.0/Béta
+                                                   (C) 1995 the travelling corp.
+                                                   
+
+
+The Travelling Corp.
+Programmed by: David Robert      
+
+                    <   Version Non diffusable    >
+                    <  réservée aux béta testers  >
+
+ÚŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽ¨
+³                               INTRODUCTION                                   ³
+ÀŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽÙ
+
+        Bourf... J'ai jamais été bon pour écrire des docs moi... on va tout de
+même essayer :-).. Hein ? quoi ? on s'en fou de ce que je raconte ! bon ok ok, 
+je passe a la doc :-) 
+
+        J'ai écris MultiBoard pour pouvoir permettre aux sysops de proposer 
+différents services sur un seul système. A savoir: Utiliser plusieurs softs
+de BBS sur un même système. Utiliser plusieurs BBS mais limiter l'accès a  
+certains grace à un mot de passe configurable pour chaque board ! (Très 
+pratique pour les BBS Privé !).
+
+        Ca marche par errorlevel, c'est a dire que multiboard renvoie une 
+ErrorLevel différente (Configurable) selon le board sélectionnée par 
+l'utilisateur. Il est donc nécéssaire d'écrire un petit fichier Batch pour
+que tout fonctionne, et zouuuuu ca tourne...
+
+
+ÚŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽ¨
+³                               INSTALLATION                                   ³
+ÀŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽÙ
+
+        Vous devez copier les fichiers de l'archive dans un répertoire dédié
+a MultiBoard (Vous lui devez bien ca non ?). Bon prenons par exemple C:\MULTIB\
+Vous devez avoir ces fichiers:
+
+        - MSETUP.EXE     // Pour configurer MultiBoard
+        - MBOARD.EXE     // "Le" Multiboard
+        - MBOARD.DOC     // La doc (celle là..)
+        - MBOARD.REG     // Le fichier que vous aimez pas... m'enfin si 
+                         // MultiBoard vous est utile, ca serait cool pour
+                         // moi que vous l'enregistriez non ? :-)
+ 
+        Lancez le programme MSETUP.EXE, un fichier de configuration va être        
+créé: MBOARD.CFG.        
+
+þ MSETUP.EXE
+
+System Data => BBS Name : entrez le nom de votre système.
+            => Comment 1..3: Commentaires sur le BBS [Facultatif].
+            => Location: Situation géographique de votre système.
+            => Sysop Name: Nom de l'opérateur système.
+
+Board Manager
+
+        C'est là que vous allez configurer les différentes options qui
+apparaitrons dans le menu, il y en a aucunes pour le moment, tappez sur 'INS'
+pour en créer un nouvelle.
+           
+ => New entry
+       Vous allez maintenant configurer un nouveau board:
+
+ => Board Name
+        Nom du board: il apparaitra sur le menu comme nom a selectionner.
+
+ => Comment 1..3
+        Commentaires sur ce board, ils apparaitrons aussi sur le menu pour 
+        expliquer le board (Systéme privé, logiciel utilisé etc.).
+
+ => Private (Yes/No)
+        Un mot de passe est-il nécessaire pour accéder au Board ?
+
+ => Password
+        Le mot de passe a entrer dans le menu pour accéder au board
+        (Utile que si Private sur 'Yes').
+
+ => Retries
+        Le nombre de fois que le mot de passe sera demandé avant déconnection
+        (si mot de passe éroné).
+
+ => ErrorLevel
+        Permet de configurer l'ErrorLevel de sortie pour une utilisation
+        ultérieure avec un fichier Batch (.BAT).
+
+
+       Vous pouvez configurez jusqu'a 20 Board, mais faites attention: si vous 
+configurez beaucoup de boards a ne pas mettre trop de ligne de description
+car ca risquerait de ne pas rentrer dans 25 lignes.
+
+        Vous pouvez a tout moment éditer un board en appuyant sur [ENTER] et
+en effacer en appuyant sur [DEL] et en insérer en appuyant sur [INS].
+
+
+ÚŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽ¨
+³                               UTILISATION                                    ³
+ÀŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽŽÙ
+
+        Il y a pas plus simple: Pour cette version, j'ai préféré ne pas 
+utiliser de driver fossil, pour la simple et bonne raison, que si vous en 
+utilisez pas pour vos soft, ca servirait a rien de "gacher" de la mémoire vive
+comme ca...
+
+        L'utilisation est très simple:
+
+        MBOARD <Port>
+
+        Port correspond au numéro de votre port série.
+
+        Ex: comme dans mon cas mon modem est en port 4, je tappes:
+
+        MBOARD 4
+
+        C'est tout, il y a pas plus simple !
+
+        On va maintenant voir comment faire notre petit fichier batch pour
+pouvoir exploiter ces fameuses ErrorLevel...
+
+        Dans un fichier Batch, pour tester une errorlevel, il suffit de marquer:
+
+--- Début EXEBBS.BAT ----
+
+CD\MBOARD
+MBOARD 4
+
+If Errorlevel 105 goto Remote_access
+If Errorlevel 102 goto maximus
+
+REM Le truc important là, c'est de mettre les test des errorlevels par ordre
+REM décroissant: on teste d'abort l'error level 105 puis la 102, pas l'inverse! 
+
+:Remote_access
+cd\ra
+ra -b%1 -p%2 -t%3
+goto fin
+
+:maximus
+cd\max
+max -b%1 -p%2
+
+:Fin
+
+--- Fin EXEBBS.BAT ---
+
+        Il y a pas plus simple, vous pouvez du coup mettre ce que vous voullez
+comme trucs: Lancement de doorway, pack base message, door qwk, enfin comme
+vous vous le sentez :-))
+
+
+Bon, ben je crois que c'est tout pour le moment, n'hésitez pas a me reporter
+vos remarques (C'est une version Béta).
+
+David Robert
+Fido 2:324/109

@@ -1,0 +1,24 @@
+CSTLPOST (C)1995 David Robert. 2:324/109
+===========================================
+
+Note légale:
+
+        Ce petit programme est Freeware, vous pouvez donc le distribuer
+librement, a la seule condition de ne pas modifier son contenu.
+
+        L'auteur ne peut en aucun cas être tenu responsable des éventuels
+        dégats engendrés par l'utilisation de Cstlpost.
+
+        Toutes remarques sont les bienvenues:
+
+        Compuserve: 100350,2140
+        Fido: 2:324/109
+
+UTILISATION
+-=========-
+
+        Très simple :-)  tappez simplement CSTLPOST pour avoir l'aide de
+        l'utilisation de la ligne de commande.
+
+A++
+David
